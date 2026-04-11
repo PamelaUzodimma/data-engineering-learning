@@ -1,27 +1,22 @@
-# Mini Airflow Data Pipeline
+# Customer Churn Prediction Pipeline
 
-A beginner Airflow DAG built as part of a data engineering learning curriculum.
+An end-to-end data pipeline built with **Apache Airflow** that predicts customer churn for a telecom company.
 
-## Pipeline Overview
+## Pipeline Steps
+1. Fetch complaint data from API
+2. Fetch customer profile data from API
+3. Clean complaint data
+4. Clean customer data
+5. Join both datasets on customer_id
+6. Train a Random Forest churn prediction model
+7. Deploy the trained model
 
-generate_data → process_data → save_data → notify_completion
-
-## What Each Task Does
-
-| Task | Description |
-|---|---|
-| `generate_data` | Generates numbers 1–10 and passes them via XCom |
-| `process_data` | Squares each number (e.g. 3 → 9) |
-| `save_data` | Writes squared numbers to `/tmp/processed_data.txt` |
-| `notify_completion` | Prints a success message |
-
-## Tools Used
-- Apache Airflow 3
-- Python 3
-- PythonOperator
-- XCom for inter-task data passing
+## Tech Stack
+- Apache Airflow
+- Python
+- scikit-learn
+- REST APIs
 
 ## How to Run
-1. Place `mini_pipeline.py` in your Airflow `dags/` folder
-2. Open Airflow UI at `http://localhost:8080`
-3. Search for `mini_data_pipeline` and trigger manually
+1. Place `churn_pipeline.py` in your Airflow `dags/` folder
+2. Trigger the DAG manually from the Airflow UI
